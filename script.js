@@ -1,6 +1,6 @@
 ﻿// Sneak Menu site config
 const PAYPAL_EMAIL = 'ebonejohnson93@gmail.com'; // PayPal receiving email
-const DISCORD_INVITE = 'https://discord.gg/REPLACE_ME'; // Replace with your Sneak Menu Discord invite
+const DISCORD_INVITE = 'https://discord.gg/HADMX6xkYX'; // Official Sneak Menu Discord invite
 const CONTACT_EMAIL = 'joshworlddigitalllc@gmail.com';
 
 function getSelectedPlan(productCard) {
