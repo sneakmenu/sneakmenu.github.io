@@ -795,3 +795,4 @@ main, .site-footer { position: relative; z-index: 1; }
   background: linear-gradient(180deg, #1a1020 0%, var(--bg-elev) 100%);
   box-shadow: 0 0 0 1px rgba(168,85,247,0.35), 0 16px 48px rgba(168,85,247,0.08);
 }
+.products-grid-1 { grid-template-columns: 1fr; max-width: 760px; }
