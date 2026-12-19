@@ -790,3 +790,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .group-sub { color: var(--muted); font-size: 0.9rem; }
 .products-grid-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 1200px) { .products-grid-2 { grid-template-columns: 1fr; } }
+.product-card-bundle {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #1a1020 0%, var(--bg-elev) 100%);
+  box-shadow: 0 0 0 1px rgba(168,85,247,0.35), 0 16px 48px rgba(168,85,247,0.08);
+}
