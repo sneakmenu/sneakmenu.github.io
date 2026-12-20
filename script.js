@@ -51,11 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Holiday snow (lightweight)
   const snow = document.getElementById('snow');
   if (snow) {
-    const flakes = 42;
+    const chars = ['❄', '❅', '❆', '✦'];
+    const flakes = 48;
     for (let i = 0; i < flakes; i++) {
       const f = document.createElement('span');
       f.className = 'snowflake';
-      f.textContent = '❄';
+      f.textContent = chars[i % chars.length];
       f.style.left = Math.random() * 100 + 'vw';
       f.style.animationDuration = (7 + Math.random() * 10) + 's';
       f.style.animationDelay = (Math.random() * 10) + 's';
@@ -63,6 +64,36 @@ document.addEventListener('DOMContentLoaded', () => {
       f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
       snow.appendChild(f);
     }
+  }
+
+  // Festive letters on main hero title (safe, text-only)
+  const hero = document.querySelector('.holiday-hero-title');
+  if (hero) {
+    const walker = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement && node.parentElement.closest('.xmas-tree')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let letterIndex = 0;
+    nodes.forEach(node => {
+      const frag = document.createDocumentFragment();
+      for (const ch of node.nodeValue) {
+        if (/[A-Za-z]/.test(ch) && letterIndex % 5 === 0) {
+          const span = document.createElement('span');
+          span.className = 'festive-letter ' + (letterIndex % 10 === 0 ? 'alt' : '');
+          span.textContent = ch;
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(ch));
+        }
+        if (/[A-Za-z]/.test(ch)) letterIndex++;
+      }
+      node.parentNode.replaceChild(frag, node);
+    });
   }
 
   // Plan selection
