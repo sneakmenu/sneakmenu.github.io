@@ -48,6 +48,23 @@ document.addEventListener('DOMContentLoaded', () => {
     discord.href = DISCORD_INVITE;
   }
 
+  // Holiday snow (lightweight)
+  const snow = document.getElementById('snow');
+  if (snow) {
+    const flakes = 28;
+    for (let i = 0; i < flakes; i++) {
+      const f = document.createElement('span');
+      f.className = 'snowflake';
+      f.textContent = '•';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.animationDuration = (8 + Math.random() * 10) + 's';
+      f.style.animationDelay = (Math.random() * 10) + 's';
+      f.style.fontSize = (6 + Math.random() * 8) + 'px';
+      f.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+      snow.appendChild(f);
+    }
+  }
+
   // Plan selection
   document.querySelectorAll('.plan-options').forEach(group => {
     group.addEventListener('click', (e) => {
@@ -89,8 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const plan = document.getElementById('summaryPlan').textContent;
     const total = document.getElementById('summaryTotal').textContent.replace(/[^0-9.]/g, '');
     const contact = document.getElementById('customerContact').value.trim();
-    const itemName = `${product} - ${plan}`;
-    const custom = contact ? `Contact: ${contact}` : '';
+    const itemName = `${product} - ${plan} (XMAS25 25% OFF)`;
+    const custom = contact ? `Contact: ${contact} | Promo: XMAS25` : 'Promo: XMAS25';
 
     const url = new URL('https://www.paypal.com/cgi-bin/webscr');
     url.searchParams.set('cmd', '_xclick');
@@ -101,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     url.searchParams.set('no_shipping', '1');
     url.searchParams.set('return', window.location.href.split('#')[0] + '#thankyou');
     url.searchParams.set('cancel_return', window.location.href.split('#')[0] + '#products');
-    if (custom) url.searchParams.set('custom', custom);
+    url.searchParams.set('custom', custom);
 
     window.open(url.toString(), '_blank', 'noopener');
   });
