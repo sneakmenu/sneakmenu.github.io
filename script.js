@@ -51,16 +51,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // Holiday snow (lightweight)
   const snow = document.getElementById('snow');
   if (snow) {
-    const flakes = 28;
+    const flakes = 42;
     for (let i = 0; i < flakes; i++) {
       const f = document.createElement('span');
       f.className = 'snowflake';
-      f.textContent = '•';
+      f.textContent = '❄';
       f.style.left = Math.random() * 100 + 'vw';
-      f.style.animationDuration = (8 + Math.random() * 10) + 's';
+      f.style.animationDuration = (7 + Math.random() * 10) + 's';
       f.style.animationDelay = (Math.random() * 10) + 's';
-      f.style.fontSize = (6 + Math.random() * 8) + 'px';
-      f.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+      f.style.fontSize = (10 + Math.random() * 14) + 'px';
+      f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
       snow.appendChild(f);
     }
   }
