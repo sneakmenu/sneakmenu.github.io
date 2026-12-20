@@ -48,6 +48,36 @@ document.addEventListener('DOMContentLoaded', () => {
     discord.href = DISCORD_INVITE;
   }
 
+  // Visitor counter (visible next to logo)
+  const viewEl = document.getElementById('viewCount');
+  if (viewEl) {
+    const domain = 'sneakmenu.store';
+    const countedKey = 'sneakmenu_view_counted';
+    const local = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const sendVisit = async (countIt) => {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const opts = countIt
+          ? {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ domain, page_path: window.location.pathname || '/', page_title: document.title, referrer: document.referrer })
+            }
+          : {};
+        const res = await fetch(`https://visitor.6developer.com/visit?domain=${encodeURIComponent(domain)}`, { ...opts, signal: controller.signal });
+        clearTimeout(timer);
+        const data = await res.json();
+        if (typeof data.totalCount === 'number') viewEl.textContent = `Views: ${data.totalCount.toLocaleString()}`;
+      } catch (_) {
+        viewEl.textContent = 'Views: —';
+      }
+    };
+    const shouldCount = !local && !sessionStorage.getItem(countedKey);
+    if (shouldCount) sessionStorage.setItem(countedKey, '1');
+    sendVisit(shouldCount);
+  }
+
   // Holiday snow (lightweight)
   const snow = document.getElementById('snow');
   if (snow) {
